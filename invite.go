@@ -127,7 +127,7 @@ func createInvite(r *http.Request, data *InviteData, user *User) error {
 		checks["hr"] = fmt.Sprintf("starting at %s", parsedTime.Format("3pm"))
 	}
 	if time.Until(parsedTime) > 30*24*time.Hour {
-		checks["f"] = fmt.Sprintf("%.0f days in the future", time.Until(parsedTime).Round(24*time.Hour).Hours()/24)
+		checks["f"] = fmt.Sprintf("for %.0f days in the future", time.Until(parsedTime).Round(24*time.Hour).Hours()/24)
 	}
 	data.Checks = checks
 	data.Base.Msg = fmt.Sprintf("Invitation created for %s%s!",

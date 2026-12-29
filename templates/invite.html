@@ -5,7 +5,7 @@
     <div class="alert alert-warning" role="alert">
       Just checking, your invitation is ...<ul>
           {{ range $k, $v := .Checks -}}
-              <li> ... for {{ $v }}</li>
+              <li> ... {{ $v }}</li>
           {{- end }}
       </ul>
       Is that right?
